@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BLOG // ANDY LU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -11,211 +14,450 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --pink: #ff00ff;
+            --cyan: #00ffff;
+            --yellow: #ffff00;
+            --lime: #00ff00;
+            --orange: #ff6b00;
+            --purple: #8b00ff;
+        }
+
         body {
-            background-color: #000;
-            color: #fff;
-            font-family: 'Courier New', monospace;
-            padding: 20px;
+            background-color: #f5f5f5;
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
             overflow-x: hidden;
         }
 
-        .header {
-            border: 8px solid #ff00ff;
-            background-color: #ffff00;
-            color: #000;
-            padding: 30px;
-            margin-bottom: 40px;
-            transform: rotate(-1deg);
-            box-shadow: 12px 12px 0 #00ff00;
+        .hero {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .header h1 {
-            font-size: 4rem;
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+            clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
             font-weight: 900;
-            letter-spacing: -3px;
+            line-height: 0.9;
             text-transform: uppercase;
+            letter-spacing: -0.05em;
+            margin-bottom: 20px;
+            mix-blend-mode: difference;
         }
 
-        .header p {
-            font-size: 1.2rem;
-            margin-top: 10px;
-            font-weight: bold;
+        .hero-text h1 .outline {
+            color: transparent;
+            -webkit-text-stroke: 2px var(--white);
+            text-stroke: 2px var(--white);
         }
 
-        .nav {
-            margin-bottom: 40px;
+        .hero-text p {
+            font-size: 1.3rem;
+            font-family: 'Space Mono', monospace;
+            color: var(--cyan);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            position: relative;
+            height: 400px;
             display: flex;
-            gap: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image .shape {
+            position: absolute;
+            background-color: var(--yellow);
+            width: 300px;
+            height: 300px;
+            transform: rotate(45deg);
+            z-index: 1;
+        }
+
+        .hero-image .text-overlay {
+            position: absolute;
+            font-size: 10rem;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 3px var(--cyan);
+            text-stroke: 3px var(--cyan);
+            z-index: 2;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 15px;
             flex-wrap: wrap;
         }
 
-        .nav a {
-            background-color: #00ffff;
-            color: #000;
+        .nav-pills a {
+            background-color: var(--white);
+            color: var(--black);
             text-decoration: none;
-            padding: 15px 30px;
-            border: 6px solid #000;
-            font-weight: bold;
-            font-size: 1.1rem;
+            padding: 12px 30px;
+            border: 3px solid var(--black);
+            font-weight: 700;
+            font-size: 0.95rem;
             text-transform: uppercase;
-            transition: all 0.1s;
+            transition: all 0.15s ease;
             display: inline-block;
+            font-family: 'Space Mono', monospace;
         }
 
-        .nav a:hover {
-            background-color: #ff00ff;
-            color: #fff;
-            transform: translate(-4px, -4px);
-            box-shadow: 8px 8px 0 #00ff00;
+        .nav-pills a:hover {
+            background-color: var(--lime);
+            transform: translate(-3px, -3px);
+            box-shadow: 3px 3px 0 var(--black);
         }
 
-        .blog-container {
-            max-width: 1200px;
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 40px;
         }
 
-        .blog-list {
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--purple);
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .posts-grid {
             display: grid;
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
         }
 
-        .blog-item {
-            border: 8px solid #fff;
-            padding: 30px;
-            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+        .post-card {
+            background-color: var(--white);
+            border: 4px solid var(--black);
             position: relative;
-            transition: all 0.2s;
-        }
-
-        .blog-item:nth-child(even) {
-            transform: rotate(1deg);
-            background: linear-gradient(135deg, #ffff00 0%, #ff00ff 100%);
-        }
-
-        .blog-item:nth-child(odd) {
-            transform: rotate(-0.5deg);
-        }
-
-        .blog-item:hover {
-            transform: rotate(0deg) scale(1.02);
-            box-shadow: 16px 16px 0 #00ff00;
+            overflow: hidden;
+            transition: transform 0.3s ease;
             cursor: pointer;
         }
 
-        .blog-item h2 {
-            font-size: 2.5rem;
-            color: #000;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            font-weight: 900;
-            text-shadow: 3px 3px 0 #fff;
+        .post-card:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 8px 8px 0 var(--black);
         }
 
-        .blog-meta {
+        .post-card .post-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background-color: var(--black);
+        }
+
+        .post-card .post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(120%);
+            transition: filter 0.3s ease;
+        }
+
+        .post-card:hover .post-image img {
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        .post-card .post-image .overlay-text {
+            position: absolute;
+            bottom: -10px;
+            left: 20px;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--yellow);
+            z-index: 2;
+            text-transform: uppercase;
+            line-height: 1;
+            mix-blend-mode: screen;
+        }
+
+        .post-content {
+            padding: 30px;
+        }
+
+        .post-meta {
             display: flex;
-            gap: 20px;
+            gap: 15px;
             margin-bottom: 20px;
             flex-wrap: wrap;
         }
 
-        .blog-meta span {
-            background-color: #000;
-            color: #00ff00;
-            padding: 8px 15px;
-            border: 3px solid #fff;
-            font-size: 0.9rem;
-            font-weight: bold;
+        .post-meta span {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            background-color: var(--black);
+            color: var(--lime);
+            font-weight: 700;
         }
 
-        .blog-excerpt {
-            color: #000;
-            font-size: 1.1rem;
+        .post-card h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .post-excerpt {
+            font-size: 1rem;
             line-height: 1.6;
+            color: #333;
             margin-bottom: 20px;
-            font-weight: 600;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            padding: 5px 10px;
+            background-color: var(--cyan);
+            color: var(--black);
+            font-weight: 700;
+            text-transform: uppercase;
         }
 
         .read-more {
-            background-color: #000;
-            color: #fff;
-            text-decoration: none;
-            padding: 12px 25px;
-            border: 5px solid #fff;
             display: inline-block;
-            font-weight: bold;
+            padding: 12px 30px;
+            background-color: var(--pink);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
             text-transform: uppercase;
-            transition: all 0.1s;
+            border: 3px solid var(--black);
+            transition: all 0.15s ease;
+            font-size: 0.9rem;
         }
 
         .read-more:hover {
-            background-color: #fff;
-            color: #000;
-            transform: translate(4px, 4px);
+            background-color: var(--yellow);
+            color: var(--black);
+        }
+
+        .featured-post {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: var(--purple);
+            color: var(--white);
+            border: 4px solid var(--black);
+        }
+
+        .featured-post .post-image {
+            height: 100%;
+        }
+
+        .featured-post .post-content {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-post h2 {
+            font-size: 3rem;
+            color: var(--yellow);
+        }
+
+        .featured-post .post-excerpt {
+            color: var(--white);
+            font-size: 1.2rem;
         }
 
         .loading {
             text-align: center;
             font-size: 2rem;
-            color: #00ff00;
-            margin-top: 100px;
-            animation: pulse 1s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+            font-weight: 900;
+            color: var(--purple);
+            margin: 100px 0;
+            text-transform: uppercase;
+            font-family: 'Space Mono', monospace;
         }
 
         .no-posts {
-            border: 8px solid #ff00ff;
-            background-color: #ffff00;
-            color: #000;
-            padding: 50px;
+            background-color: var(--yellow);
+            color: var(--black);
+            padding: 60px;
             text-align: center;
             font-size: 1.5rem;
-            font-weight: bold;
+            font-weight: 900;
+            border: 4px solid var(--black);
+            text-transform: uppercase;
         }
 
-        .tag {
-            background-color: #00ff00;
-            color: #000;
-            padding: 5px 12px;
-            border: 3px solid #000;
-            display: inline-block;
-            margin: 5px 5px 5px 0;
-            font-size: 0.85rem;
-            font-weight: bold;
+        .geometric-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
         }
 
-        .tags-container {
-            margin-top: 15px;
+        .shape-1 {
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 150px;
+            height: 150px;
+            background-color: var(--cyan);
+            opacity: 0.1;
+            transform: rotate(25deg);
+        }
+
+        .shape-2 {
+            position: absolute;
+            bottom: 10%;
+            left: 5%;
+            width: 200px;
+            height: 200px;
+            background-color: var(--pink);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-post .post-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .post-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .featured-post .post-content {
+                padding: 30px;
+            }
+
+            .featured-post h2 {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>// BLOG</h1>
-        <p>THOUGHTS, CODE, AND CHAOS</p>
+    <div class="geometric-shapes">
+        <div class="shape-1"></div>
+        <div class="shape-2"></div>
     </div>
 
-    <div class="nav">
-        <a href="../index.html">← HOME</a>
-        <a href="#" onclick="loadBlogs(); return false;">⟳ REFRESH</a>
-    </div>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    THINK<br>
+                    <span class="outline">BEYOND</span><br>
+                    LIMITS
+                </h1>
+                <p>A collection of thoughts, experiments, and explorations in design, code, and culture.</p>
+                <div class="nav-pills">
+                    <a href="../index.html">← HOME</a>
+                    <a href="#" onclick="loadBlogs(); return false;">⟳ REFRESH</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="shape"></div>
+                <div class="text-overlay">BL</div>
+            </div>
+        </div>
+    </section>
 
-    <div class="blog-container">
-        <div id="blog-list" class="blog-list">
+    <div class="container">
+        <div class="section-label">// LATEST POSTS</div>
+        <div id="blog-list" class="posts-grid">
             <div class="loading">LOADING POSTS...</div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script>
+        const imagePool = [
+            'https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&q=80',
+            'https://images.unsplash.com/photo-1495954484750-af469f2f9be5?w=800&q=80',
+            'https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?w=800&q=80',
+            'https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800&q=80',
+            'https://images.unsplash.com/photo-1515169273894-7e876dcf13da?w=800&q=80',
+            'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=800&q=80'
+        ];
+
         async function loadBlogs() {
             const blogList = document.getElementById('blog-list');
             blogList.innerHTML = '<div class="loading">LOADING POSTS...</div>';
 
             try {
-                // Try to fetch the blog index file
                 const response = await fetch('../blogmd/index.json');
 
                 if (!response.ok) {
@@ -229,36 +471,68 @@
                     return;
                 }
 
-                // Sort posts by date (newest first)
                 blogData.posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 
-                // Generate blog list HTML
                 let html = '';
-                for (const post of blogData.posts) {
+                blogData.posts.forEach((post, index) => {
                     const date = new Date(post.date).toLocaleDateString('en-US', {
                         year: 'numeric',
-                        month: 'long',
+                        month: 'short',
                         day: 'numeric'
                     });
 
-                    html += `
-                        <div class="blog-item" onclick="window.location.href='post.html?slug=${post.slug}'">
-                            <h2>${post.title}</h2>
-                            <div class="blog-meta">
-                                <span>📅 ${date}</span>
-                                <span>👤 ${post.author}</span>
-                            </div>
-                            <p class="blog-excerpt">${post.excerpt}</p>
-                            ${post.tags ? `
-                                <div class="tags-container">
-                                    ${post.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
+                    const imageUrl = imagePool[index % imagePool.length];
+                    const isFeatured = index === 0;
+                    const firstWord = post.title.split(' ')[0].toUpperCase();
+
+                    if (isFeatured) {
+                        html += `
+                            <div class="post-card featured-post" onclick="window.location.href='post.html?slug=${post.slug}'">
+                                <div class="post-image">
+                                    <img src="${imageUrl}" alt="${post.title}">
+                                    <div class="overlay-text">${firstWord.substring(0, 2)}</div>
                                 </div>
-                            ` : ''}
-                            <br><br>
-                            <a href="post.html?slug=${post.slug}" class="read-more">READ MORE →</a>
-                        </div>
-                    `;
-                }
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span>${date}</span>
+                                        <span>${post.author}</span>
+                                    </div>
+                                    <h2>${post.title}</h2>
+                                    <p class="post-excerpt">${post.excerpt}</p>
+                                    ${post.tags ? `
+                                        <div class="tags">
+                                            ${post.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                                        </div>
+                                    ` : ''}
+                                    <a href="post.html?slug=${post.slug}" class="read-more">READ ARTICLE →</a>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        html += `
+                            <div class="post-card" onclick="window.location.href='post.html?slug=${post.slug}'">
+                                <div class="post-image">
+                                    <img src="${imageUrl}" alt="${post.title}">
+                                    <div class="overlay-text">${firstWord.substring(0, 2)}</div>
+                                </div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span>${date}</span>
+                                        <span>${post.author}</span>
+                                    </div>
+                                    <h2>${post.title}</h2>
+                                    <p class="post-excerpt">${post.excerpt}</p>
+                                    ${post.tags ? `
+                                        <div class="tags">
+                                            ${post.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                                        </div>
+                                    ` : ''}
+                                    <a href="post.html?slug=${post.slug}" class="read-more" onclick="event.stopPropagation()">READ ARTICLE →</a>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
 
                 blogList.innerHTML = html;
 
@@ -268,7 +542,6 @@
             }
         }
 
-        // Load blogs on page load
         loadBlogs();
     </script>
 </body>

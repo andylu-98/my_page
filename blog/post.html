@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">Blog Post // ANDY LU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -11,296 +14,392 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --pink: #ff00ff;
+            --cyan: #00ffff;
+            --yellow: #ffff00;
+            --lime: #00ff00;
+            --orange: #ff6b00;
+            --purple: #8b00ff;
+            --gray: #1a1a1a;
+        }
+
         body {
-            background-color: #000;
-            color: #fff;
-            font-family: 'Courier New', monospace;
-            padding: 20px;
-            line-height: 1.8;
+            background-color: #f5f5f5;
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--gray);
         }
 
-        .header {
-            border: 8px solid #00ffff;
-            background-color: #ff00ff;
-            color: #fff;
-            padding: 30px;
-            margin-bottom: 40px;
-            transform: rotate(1deg);
-            box-shadow: 12px 12px 0 #ffff00;
+        .nav-bar {
+            background-color: var(--black);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 4px solid var(--pink);
         }
 
-        .header h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            letter-spacing: -2px;
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-bar a {
+            background-color: var(--white);
+            color: var(--black);
+            text-decoration: none;
+            padding: 10px 25px;
+            border: 3px solid var(--black);
+            font-weight: 700;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            margin-bottom: 20px;
-            text-shadow: 4px 4px 0 #000;
+            transition: all 0.15s ease;
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .nav-bar a:hover {
+            background-color: var(--cyan);
+            transform: translate(-2px, -2px);
+            box-shadow: 2px 2px 0 var(--pink);
+        }
+
+        .hero-header {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="50" height="50" fill="rgba(0,0,0,0.1)"/></svg>');
+            background-size: 100px 100px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--yellow);
+            line-height: 1;
+            margin-bottom: 30px;
+            letter-spacing: -0.03em;
+            text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
         }
 
         .post-meta {
             display: flex;
-            gap: 20px;
+            gap: 15px;
             flex-wrap: wrap;
-            margin-bottom: 10px;
+            margin-bottom: 20px;
         }
 
         .post-meta span {
-            background-color: #000;
-            color: #00ff00;
-            padding: 8px 15px;
-            border: 3px solid #fff;
-            font-size: 1rem;
-            font-weight: bold;
+            background-color: var(--black);
+            color: var(--lime);
+            padding: 8px 16px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 2px solid var(--yellow);
         }
 
-        .nav {
-            margin-bottom: 40px;
+        .tags {
             display: flex;
-            gap: 20px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
-        .nav a {
-            background-color: #ffff00;
-            color: #000;
-            text-decoration: none;
-            padding: 15px 30px;
-            border: 6px solid #000;
-            font-weight: bold;
-            font-size: 1.1rem;
+        .tag {
+            background-color: var(--white);
+            color: var(--black);
+            padding: 8px 16px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
             text-transform: uppercase;
-            transition: all 0.1s;
-            display: inline-block;
-        }
-
-        .nav a:hover {
-            background-color: #00ff00;
-            transform: translate(-4px, -4px);
-            box-shadow: 8px 8px 0 #ff00ff;
+            border: 3px solid var(--black);
         }
 
         .content-wrapper {
             max-width: 900px;
-            margin: 0 auto;
+            margin: -60px auto 80px;
+            padding: 0 40px;
+            position: relative;
+            z-index: 10;
         }
 
         .post-content {
-            border: 8px solid #fff;
-            background-color: #1a1a1a;
-            padding: 50px;
-            position: relative;
+            background-color: var(--white);
+            border: 4px solid var(--black);
+            padding: 60px;
+            box-shadow: 12px 12px 0 var(--black);
         }
 
         .post-content h1 {
-            color: #ff00ff;
-            font-size: 2.8rem;
-            margin: 40px 0 20px 0;
-            text-transform: uppercase;
+            color: var(--black);
+            font-size: 2.5rem;
             font-weight: 900;
-            border-left: 12px solid #00ffff;
-            padding-left: 20px;
+            text-transform: uppercase;
+            margin: 50px 0 25px 0;
+            padding-left: 25px;
+            border-left: 8px solid var(--pink);
+            line-height: 1.2;
         }
 
         .post-content h2 {
-            color: #00ffff;
-            font-size: 2.2rem;
-            margin: 35px 0 15px 0;
-            text-transform: uppercase;
+            color: var(--purple);
+            font-size: 2rem;
             font-weight: 900;
-            border-left: 10px solid #ffff00;
+            text-transform: uppercase;
+            margin: 40px 0 20px 0;
             padding-left: 20px;
+            border-left: 6px solid var(--cyan);
+            line-height: 1.2;
         }
 
         .post-content h3 {
-            color: #ffff00;
-            font-size: 1.8rem;
-            margin: 30px 0 12px 0;
-            font-weight: bold;
-            border-left: 8px solid #00ff00;
-            padding-left: 20px;
+            color: var(--black);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 35px 0 15px 0;
+            padding-left: 15px;
+            border-left: 5px solid var(--yellow);
         }
 
         .post-content p {
-            color: #fff;
-            font-size: 1.15rem;
-            margin-bottom: 20px;
-            line-height: 1.9;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #2a2a2a;
+        }
+
+        .post-content p strong {
+            background-color: var(--yellow);
+            padding: 2px 6px;
+            font-weight: 700;
+        }
+
+        .post-content p em {
+            color: var(--purple);
+            font-style: italic;
+            font-weight: 600;
         }
 
         .post-content a {
-            color: #00ffff;
-            font-weight: bold;
-            text-decoration: underline;
-            text-decoration-thickness: 3px;
-            text-decoration-color: #ff00ff;
+            color: var(--purple);
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 3px solid var(--cyan);
+            transition: all 0.15s ease;
         }
 
         .post-content a:hover {
-            color: #ff00ff;
-            text-decoration-color: #00ffff;
-            background-color: #ffff00;
+            background-color: var(--cyan);
+            color: var(--black);
             padding: 2px 6px;
+            border-bottom: 3px solid var(--black);
         }
 
         .post-content ul, .post-content ol {
-            margin: 20px 0 20px 40px;
-            color: #fff;
+            margin: 25px 0 25px 30px;
         }
 
         .post-content li {
-            margin-bottom: 12px;
-            font-size: 1.1rem;
-            position: relative;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            line-height: 1.7;
             padding-left: 15px;
+        }
+
+        .post-content ul li {
+            list-style: none;
+            position: relative;
         }
 
         .post-content ul li::before {
             content: "▸";
             position: absolute;
-            left: -15px;
-            color: #00ff00;
-            font-weight: bold;
+            left: -20px;
+            color: var(--pink);
+            font-weight: 900;
             font-size: 1.3rem;
         }
 
-        .post-content blockquote {
-            border-left: 12px solid #ff00ff;
-            background-color: #000;
-            padding: 25px;
-            margin: 30px 0;
-            font-style: italic;
-            color: #00ffff;
+        .post-content ol li {
+            padding-left: 10px;
+        }
+
+        .post-content ol li::marker {
+            color: var(--purple);
+            font-weight: 900;
             font-size: 1.2rem;
-            font-weight: bold;
+        }
+
+        .post-content blockquote {
+            background-color: var(--black);
+            color: var(--cyan);
+            padding: 30px 35px;
+            margin: 35px 0;
+            border-left: 8px solid var(--pink);
+            font-size: 1.2rem;
+            font-style: italic;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .post-content blockquote::before {
+            content: """;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 4rem;
+            color: var(--pink);
+            opacity: 0.3;
+            line-height: 1;
         }
 
         .post-content code {
-            background-color: #000;
-            color: #00ff00;
-            padding: 4px 8px;
-            border: 2px solid #00ff00;
-            font-family: 'Courier New', monospace;
-            font-size: 0.95rem;
+            background-color: var(--black);
+            color: var(--lime);
+            padding: 4px 10px;
+            border: 2px solid var(--lime);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
         }
 
         .post-content pre {
-            background-color: #000;
-            border: 6px solid #00ff00;
-            padding: 25px;
+            background-color: var(--black);
+            border: 4px solid var(--lime);
+            padding: 30px;
             overflow-x: auto;
-            margin: 25px 0;
+            margin: 30px 0;
             position: relative;
+        }
+
+        .post-content pre::before {
+            content: "CODE";
+            position: absolute;
+            top: -2px;
+            right: 20px;
+            background-color: var(--lime);
+            color: var(--black);
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 0.1em;
         }
 
         .post-content pre code {
             border: none;
             padding: 0;
-            font-size: 0.95rem;
-            line-height: 1.6;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            display: block;
         }
 
         .post-content img {
             max-width: 100%;
-            border: 8px solid #ff00ff;
-            margin: 30px 0;
-            box-shadow: 12px 12px 0 #00ffff;
+            border: 6px solid var(--black);
+            margin: 40px 0;
+            box-shadow: 12px 12px 0 var(--pink);
         }
 
         .post-content hr {
             border: none;
-            border-top: 8px solid #ff00ff;
-            margin: 40px 0;
-            position: relative;
-        }
-
-        .post-content hr::after {
-            content: "***";
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #1a1a1a;
-            padding: 0 20px;
-            color: #ff00ff;
-            font-size: 1.5rem;
-            font-weight: bold;
+            height: 6px;
+            background: linear-gradient(90deg, var(--pink) 0%, var(--cyan) 50%, var(--yellow) 100%);
+            margin: 50px 0;
         }
 
         .post-content table {
             width: 100%;
             border-collapse: collapse;
-            margin: 30px 0;
-            border: 6px solid #fff;
+            margin: 35px 0;
+            border: 4px solid var(--black);
         }
 
         .post-content th {
-            background-color: #ff00ff;
-            color: #000;
-            padding: 15px;
+            background-color: var(--black);
+            color: var(--yellow);
+            padding: 15px 20px;
             text-align: left;
             font-weight: 900;
-            border: 3px solid #000;
             text-transform: uppercase;
+            border: 3px solid var(--white);
+            font-size: 0.9rem;
         }
 
         .post-content td {
-            background-color: #000;
-            color: #00ff00;
-            padding: 15px;
-            border: 3px solid #fff;
+            background-color: var(--white);
+            color: var(--black);
+            padding: 15px 20px;
+            border: 3px solid var(--black);
+            font-size: 0.95rem;
         }
 
         .post-content tr:nth-child(even) td {
-            background-color: #1a1a1a;
+            background-color: #f0f0f0;
         }
 
         .loading {
             text-align: center;
             font-size: 2rem;
-            color: #00ff00;
-            margin-top: 100px;
-            animation: pulse 1s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+            font-weight: 900;
+            color: var(--purple);
+            margin: 100px 0;
+            text-transform: uppercase;
+            font-family: 'Space Mono', monospace;
         }
 
         .error {
-            border: 8px solid #ff0000;
-            background-color: #ffff00;
-            color: #000;
-            padding: 50px;
+            background-color: var(--pink);
+            color: var(--white);
+            padding: 60px;
             text-align: center;
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-top: 50px;
-        }
-
-        .tag {
-            background-color: #00ff00;
-            color: #000;
-            padding: 8px 15px;
-            border: 3px solid #000;
-            display: inline-block;
-            margin: 5px 5px 5px 0;
-            font-size: 0.95rem;
-            font-weight: bold;
-        }
-
-        .tags-container {
-            margin-top: 20px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-top: 80px;
+            border: 6px solid var(--black);
+            text-transform: uppercase;
         }
 
         @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2.5rem;
+            .nav-bar {
+                padding: 15px 20px;
+            }
+
+            .hero-header {
+                padding: 60px 20px;
+            }
+
+            .content-wrapper {
+                padding: 0 20px;
             }
 
             .post-content {
-                padding: 30px 20px;
+                padding: 30px 25px;
             }
 
             .post-content h1 {
@@ -310,27 +409,39 @@
             .post-content h2 {
                 font-size: 1.6rem;
             }
+
+            .post-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .post-content p {
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="nav">
-        <a href="index.html">← BACK TO BLOG</a>
-        <a href="../index.html">← HOME</a>
-    </div>
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="index.html">← BLOG</a>
+            <a href="../index.html">← HOME</a>
+        </div>
+    </nav>
 
-    <div id="post-header"></div>
-
-    <div class="content-wrapper">
-        <div id="post-container">
+    <header id="post-header" class="hero-header">
+        <div class="hero-content">
             <div class="loading">LOADING POST...</div>
         </div>
+    </header>
+
+    <div class="content-wrapper">
+        <article id="post-container" class="post-content">
+        </article>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script>
         async function loadBlogPost() {
-            // Get slug from URL parameter
             const urlParams = new URLSearchParams(window.location.search);
             const slug = urlParams.get('slug');
 
@@ -341,7 +452,6 @@
             }
 
             try {
-                // Fetch the markdown file
                 const response = await fetch(`../blogmd/${slug}.md`);
 
                 if (!response.ok) {
@@ -350,7 +460,6 @@
 
                 const markdown = await response.text();
 
-                // Parse frontmatter (YAML-like metadata at the top)
                 const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
                 const match = markdown.match(frontmatterRegex);
 
@@ -358,7 +467,6 @@
                 let content = markdown;
 
                 if (match) {
-                    // Parse frontmatter
                     const frontmatter = match[1];
                     content = match[2];
 
@@ -366,7 +474,6 @@
                         const [key, ...valueParts] = line.split(':');
                         if (key && valueParts.length > 0) {
                             const value = valueParts.join(':').trim();
-                            // Handle arrays (tags)
                             if (value.startsWith('[') && value.endsWith(']')) {
                                 metadata[key.trim()] = value.slice(1, -1).split(',').map(s => s.trim());
                             } else {
@@ -376,13 +483,11 @@
                     });
                 }
 
-                // Set page title
                 if (metadata.title) {
                     document.getElementById('page-title').textContent = `${metadata.title} // ANDY LU`;
                 }
 
-                // Create header
-                let headerHTML = '<div class="header">';
+                let headerHTML = '<div class="hero-content">';
                 headerHTML += `<h1>${metadata.title || 'BLOG POST'}</h1>`;
                 headerHTML += '<div class="post-meta">';
 
@@ -402,7 +507,7 @@
                 headerHTML += '</div>';
 
                 if (metadata.tags && Array.isArray(metadata.tags)) {
-                    headerHTML += '<div class="tags-container">';
+                    headerHTML += '<div class="tags">';
                     metadata.tags.forEach(tag => {
                         headerHTML += `<span class="tag">#${tag}</span>`;
                     });
@@ -413,25 +518,23 @@
 
                 document.getElementById('post-header').innerHTML = headerHTML;
 
-                // Configure marked options
                 marked.setOptions({
                     breaks: true,
                     gfm: true
                 });
 
-                // Parse and display markdown content
                 const htmlContent = marked.parse(content);
-                document.getElementById('post-container').innerHTML =
-                    `<div class="post-content">${htmlContent}</div>`;
+                document.getElementById('post-container').innerHTML = htmlContent;
 
             } catch (error) {
                 console.error('Error loading post:', error);
+                document.getElementById('post-header').innerHTML =
+                    '<div class="hero-content"><div class="error">ERROR</div></div>';
                 document.getElementById('post-container').innerHTML =
-                    '<div class="error">ERROR: POST NOT FOUND // CHECK THE SLUG OR FILE PATH</div>';
+                    '<div class="error">POST NOT FOUND // CHECK THE SLUG OR FILE PATH</div>';
             }
         }
 
-        // Load post on page load
         loadBlogPost();
     </script>
 </body>
