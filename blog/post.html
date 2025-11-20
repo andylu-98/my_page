@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Blog Post // ANDY LU</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            line-height: 1.8;
+        }
+
+        .header {
+            border: 8px solid #00ffff;
+            background-color: #ff00ff;
+            color: #fff;
+            padding: 30px;
+            margin-bottom: 40px;
+            transform: rotate(1deg);
+            box-shadow: 12px 12px 0 #ffff00;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 0 #000;
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .post-meta span {
+            background-color: #000;
+            color: #00ff00;
+            padding: 8px 15px;
+            border: 3px solid #fff;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .nav {
+            margin-bottom: 40px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            background-color: #ffff00;
+            color: #000;
+            text-decoration: none;
+            padding: 15px 30px;
+            border: 6px solid #000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            transition: all 0.1s;
+            display: inline-block;
+        }
+
+        .nav a:hover {
+            background-color: #00ff00;
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 #ff00ff;
+        }
+
+        .content-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .post-content {
+            border: 8px solid #fff;
+            background-color: #1a1a1a;
+            padding: 50px;
+            position: relative;
+        }
+
+        .post-content h1 {
+            color: #ff00ff;
+            font-size: 2.8rem;
+            margin: 40px 0 20px 0;
+            text-transform: uppercase;
+            font-weight: 900;
+            border-left: 12px solid #00ffff;
+            padding-left: 20px;
+        }
+
+        .post-content h2 {
+            color: #00ffff;
+            font-size: 2.2rem;
+            margin: 35px 0 15px 0;
+            text-transform: uppercase;
+            font-weight: 900;
+            border-left: 10px solid #ffff00;
+            padding-left: 20px;
+        }
+
+        .post-content h3 {
+            color: #ffff00;
+            font-size: 1.8rem;
+            margin: 30px 0 12px 0;
+            font-weight: bold;
+            border-left: 8px solid #00ff00;
+            padding-left: 20px;
+        }
+
+        .post-content p {
+            color: #fff;
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            line-height: 1.9;
+        }
+
+        .post-content a {
+            color: #00ffff;
+            font-weight: bold;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-decoration-color: #ff00ff;
+        }
+
+        .post-content a:hover {
+            color: #ff00ff;
+            text-decoration-color: #00ffff;
+            background-color: #ffff00;
+            padding: 2px 6px;
+        }
+
+        .post-content ul, .post-content ol {
+            margin: 20px 0 20px 40px;
+            color: #fff;
+        }
+
+        .post-content li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .post-content ul li::before {
+            content: "▸";
+            position: absolute;
+            left: -15px;
+            color: #00ff00;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .post-content blockquote {
+            border-left: 12px solid #ff00ff;
+            background-color: #000;
+            padding: 25px;
+            margin: 30px 0;
+            font-style: italic;
+            color: #00ffff;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .post-content code {
+            background-color: #000;
+            color: #00ff00;
+            padding: 4px 8px;
+            border: 2px solid #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .post-content pre {
+            background-color: #000;
+            border: 6px solid #00ff00;
+            padding: 25px;
+            overflow-x: auto;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .post-content pre code {
+            border: none;
+            padding: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .post-content img {
+            max-width: 100%;
+            border: 8px solid #ff00ff;
+            margin: 30px 0;
+            box-shadow: 12px 12px 0 #00ffff;
+        }
+
+        .post-content hr {
+            border: none;
+            border-top: 8px solid #ff00ff;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .post-content hr::after {
+            content: "***";
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1a1a1a;
+            padding: 0 20px;
+            color: #ff00ff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .post-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            border: 6px solid #fff;
+        }
+
+        .post-content th {
+            background-color: #ff00ff;
+            color: #000;
+            padding: 15px;
+            text-align: left;
+            font-weight: 900;
+            border: 3px solid #000;
+            text-transform: uppercase;
+        }
+
+        .post-content td {
+            background-color: #000;
+            color: #00ff00;
+            padding: 15px;
+            border: 3px solid #fff;
+        }
+
+        .post-content tr:nth-child(even) td {
+            background-color: #1a1a1a;
+        }
+
+        .loading {
+            text-align: center;
+            font-size: 2rem;
+            color: #00ff00;
+            margin-top: 100px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .error {
+            border: 8px solid #ff0000;
+            background-color: #ffff00;
+            color: #000;
+            padding: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 50px;
+        }
+
+        .tag {
+            background-color: #00ff00;
+            color: #000;
+            padding: 8px 15px;
+            border: 3px solid #000;
+            display: inline-block;
+            margin: 5px 5px 5px 0;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        .tags-container {
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .post-content {
+                padding: 30px 20px;
+            }
+
+            .post-content h1 {
+                font-size: 2rem;
+            }
+
+            .post-content h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="index.html">← BACK TO BLOG</a>
+        <a href="../index.html">← HOME</a>
+    </div>
+
+    <div id="post-header"></div>
+
+    <div class="content-wrapper">
+        <div id="post-container">
+            <div class="loading">LOADING POST...</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        async function loadBlogPost() {
+            // Get slug from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const slug = urlParams.get('slug');
+
+            if (!slug) {
+                document.getElementById('post-container').innerHTML =
+                    '<div class="error">ERROR: NO POST SPECIFIED</div>';
+                return;
+            }
+
+            try {
+                // Fetch the markdown file
+                const response = await fetch(`../blogmd/${slug}.md`);
+
+                if (!response.ok) {
+                    throw new Error('Post not found');
+                }
+
+                const markdown = await response.text();
+
+                // Parse frontmatter (YAML-like metadata at the top)
+                const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
+                const match = markdown.match(frontmatterRegex);
+
+                let metadata = {};
+                let content = markdown;
+
+                if (match) {
+                    // Parse frontmatter
+                    const frontmatter = match[1];
+                    content = match[2];
+
+                    frontmatter.split('\n').forEach(line => {
+                        const [key, ...valueParts] = line.split(':');
+                        if (key && valueParts.length > 0) {
+                            const value = valueParts.join(':').trim();
+                            // Handle arrays (tags)
+                            if (value.startsWith('[') && value.endsWith(']')) {
+                                metadata[key.trim()] = value.slice(1, -1).split(',').map(s => s.trim());
+                            } else {
+                                metadata[key.trim()] = value;
+                            }
+                        }
+                    });
+                }
+
+                // Set page title
+                if (metadata.title) {
+                    document.getElementById('page-title').textContent = `${metadata.title} // ANDY LU`;
+                }
+
+                // Create header
+                let headerHTML = '<div class="header">';
+                headerHTML += `<h1>${metadata.title || 'BLOG POST'}</h1>`;
+                headerHTML += '<div class="post-meta">';
+
+                if (metadata.date) {
+                    const date = new Date(metadata.date).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    headerHTML += `<span>📅 ${date}</span>`;
+                }
+
+                if (metadata.author) {
+                    headerHTML += `<span>👤 ${metadata.author}</span>`;
+                }
+
+                headerHTML += '</div>';
+
+                if (metadata.tags && Array.isArray(metadata.tags)) {
+                    headerHTML += '<div class="tags-container">';
+                    metadata.tags.forEach(tag => {
+                        headerHTML += `<span class="tag">#${tag}</span>`;
+                    });
+                    headerHTML += '</div>';
+                }
+
+                headerHTML += '</div>';
+
+                document.getElementById('post-header').innerHTML = headerHTML;
+
+                // Configure marked options
+                marked.setOptions({
+                    breaks: true,
+                    gfm: true
+                });
+
+                // Parse and display markdown content
+                const htmlContent = marked.parse(content);
+                document.getElementById('post-container').innerHTML =
+                    `<div class="post-content">${htmlContent}</div>`;
+
+            } catch (error) {
+                console.error('Error loading post:', error);
+                document.getElementById('post-container').innerHTML =
+                    '<div class="error">ERROR: POST NOT FOUND // CHECK THE SLUG OR FILE PATH</div>';
+            }
+        }
+
+        // Load post on page load
+        loadBlogPost();
+    </script>
+</body>
+</html>

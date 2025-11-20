@@ -1,0 +1,20 @@
+{
+  "posts": [
+    {
+      "slug": "welcome-to-my-blog",
+      "title": "Welcome to My Blog",
+      "date": "2025-11-20",
+      "author": "Andy Lu",
+      "excerpt": "This is my first blog post! Learn about the brutalism-style blog system and how to add your own posts.",
+      "tags": ["welcome", "tutorial", "brutalism"]
+    },
+    {
+      "slug": "brutalism-in-web-design",
+      "title": "Brutalism in Web Design",
+      "date": "2025-11-19",
+      "author": "Andy Lu",
+      "excerpt": "Exploring the bold, raw aesthetic of brutalist web design and why it's making a comeback in modern interfaces.",
+      "tags": ["design", "brutalism", "web", "aesthetics"]
+    }
+  ]
+}
