@@ -1,27 +1,937 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <title>ANDY LU</title>
-		<style>
-		.kinda-center {
-		  margin: 0;
-		  position: absolute;
-		  top: 50%;
-			right: 50%;
-		  -ms-transform: translateY(-50%);
-		  transform: translateY(-50%);
-		}
-		p {
-			color: #fff;
-			font-size: 30px;
-		}
-		</style>
-  </head>
-  <body style = "background-color:#000">
-		<div class="container">
-		    <p class="kinda-center">absolutly nothing at all.</p>
-		  </div>
-		</div>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andy's Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #FFF8F0;
+      --coral: #FF6B47;
+      --warm-yellow: #FFD23F;
+      --sage: #8DB580;
+      --deep-green: #2D5016;
+      --plum: #6B2D5B;
+      --soft-pink: #FFDDD2;
+      --charcoal: #1a1a1a;
+      --offwhite: #FAFAF7;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ---- NAVIGATION ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      mix-blend-mode: difference;
+    }
+
+    nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    nav .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    nav .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: opacity 0.3s;
+    }
+
+    nav .nav-links a:hover {
+      opacity: 0.6;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--coral);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-title {
+      text-align: center;
+      z-index: 10;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .hero-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 10rem);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--cream);
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title h1 em {
+      font-style: italic;
+      display: block;
+      font-weight: 400;
+      font-size: 0.6em;
+    }
+
+    .hero-title p {
+      font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+      color: rgba(255, 248, 240, 0.8);
+      margin-top: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-food {
+      position: absolute;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+      z-index: 5;
+    }
+
+    .hero-food:hover {
+      z-index: 15;
+      transform: scale(1.15) rotate(0deg) !important;
+      filter: drop-shadow(0 30px 60px rgba(0,0,0,0.4));
+    }
+
+    .hero-food img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hf-1 { top: 5%; left: 3%; width: clamp(120px, 18vw, 260px); transform: rotate(-15deg); }
+    .hf-2 { top: 8%; right: 5%; width: clamp(100px, 14vw, 200px); transform: rotate(12deg); }
+    .hf-3 { bottom: 10%; left: 8%; width: clamp(130px, 16vw, 240px); transform: rotate(8deg); }
+    .hf-4 { bottom: 5%; right: 3%; width: clamp(140px, 18vw, 270px); transform: rotate(-10deg); }
+    .hf-5 { top: 50%; left: -2%; width: clamp(100px, 12vw, 180px); transform: translateY(-50%) rotate(20deg); }
+    .hf-6 { top: 15%; right: 22%; width: clamp(80px, 10vw, 150px); transform: rotate(-8deg); }
+    .hf-7 { bottom: 15%; left: 28%; width: clamp(90px, 11vw, 160px); transform: rotate(15deg); }
+
+    /* ---- MARQUEE ---- */
+    .marquee {
+      background: var(--charcoal);
+      padding: 1.2rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-inner {
+      display: inline-flex;
+      animation: marqueeScroll 25s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-right: 3rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+      font-weight: 400;
+    }
+
+    .marquee-item img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+    }
+
+    .marquee-item .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--coral);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ---- INTRO SECTION ---- */
+    .intro {
+      padding: clamp(4rem, 10vw, 10rem) clamp(2rem, 5vw, 6rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .intro-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .intro-text h2 em {
+      color: var(--coral);
+      font-style: italic;
+    }
+
+    .intro-text p {
+      font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+      line-height: 1.7;
+      color: #555;
+      max-width: 480px;
+    }
+
+    .intro-visual {
+      position: relative;
+      height: clamp(350px, 50vw, 550px);
+    }
+
+    .intro-float {
+      position: absolute;
+      filter: drop-shadow(0 15px 35px rgba(0,0,0,0.2));
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .intro-float:hover {
+      transform: scale(1.1) rotate(0deg) !important;
+    }
+
+    .intro-float img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .if-1 { top: 0; left: 10%; width: clamp(150px, 18vw, 250px); transform: rotate(-5deg); z-index: 2; }
+    .if-2 { bottom: 5%; right: 5%; width: clamp(160px, 20vw, 280px); transform: rotate(7deg); z-index: 3; }
+    .if-3 { top: 30%; right: 25%; width: clamp(100px, 12vw, 170px); transform: rotate(-12deg); z-index: 1; }
+
+    /* ---- BENTO GALLERY ---- */
+    .bento-section {
+      padding: clamp(2rem, 5vw, 6rem) clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .bento-section .section-header {
+      text-align: center;
+      margin-bottom: clamp(2rem, 4vw, 4rem);
+    }
+
+    .bento-section .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: clamp(200px, 22vw, 320px);
+      gap: clamp(0.8rem, 1.5vw, 1.5rem);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .bento-cell {
+      border-radius: 1.2rem;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                  box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    .bento-cell:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .bento-cell img {
+      max-width: 85%;
+      max-height: 85%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 25px rgba(0,0,0,0.25));
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .bento-cell:hover img {
+      transform: scale(1.1) rotate(-2deg);
+    }
+
+    .bento-cell .cell-label {
+      position: absolute;
+      bottom: 1rem;
+      left: 1.2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.85rem, 1.2vw, 1.1rem);
+      font-weight: 700;
+      color: inherit;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+
+    .bento-cell:hover .cell-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bc-coral { background: var(--coral); color: var(--cream); }
+    .bc-yellow { background: var(--warm-yellow); color: var(--charcoal); }
+    .bc-sage { background: var(--sage); color: var(--cream); }
+    .bc-plum { background: var(--plum); color: var(--cream); }
+    .bc-pink { background: var(--soft-pink); color: var(--charcoal); }
+    .bc-cream { background: #F5EDE3; color: var(--charcoal); }
+    .bc-green { background: var(--deep-green); color: var(--cream); }
+    .bc-dark { background: var(--charcoal); color: var(--cream); }
+
+    .bento-cell.span-2 { grid-column: span 2; }
+    .bento-cell.row-2 { grid-row: span 2; }
+
+    /* ---- HORIZONTAL SCROLL STRIP ---- */
+    .hscroll-section {
+      padding: clamp(3rem, 6vw, 6rem) 0;
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+
+    .hscroll-section .section-header {
+      padding: 0 clamp(2rem, 5vw, 6rem);
+      margin-bottom: 2.5rem;
+    }
+
+    .hscroll-section .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      color: var(--cream);
+    }
+
+    .hscroll-section .section-header p {
+      color: rgba(255,248,240,0.6);
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .hscroll-track {
+      display: flex;
+      gap: clamp(1.2rem, 2vw, 2rem);
+      padding: 0 clamp(2rem, 5vw, 6rem);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+    }
+
+    .hscroll-track::-webkit-scrollbar { display: none; }
+    .hscroll-track:active { cursor: grabbing; }
+
+    .hscroll-card {
+      flex: 0 0 clamp(260px, 30vw, 380px);
+      scroll-snap-align: start;
+      border-radius: 1.2rem;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 3 / 4;
+      position: relative;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .hscroll-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .hscroll-card img {
+      max-width: 80%;
+      max-height: 65%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 30px rgba(0,0,0,0.3));
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .hscroll-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .hscroll-card .card-title {
+      margin-top: auto;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .hscroll-card .card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-top: 0.5rem;
+      opacity: 0.7;
+    }
+
+    /* ---- SCATTERED SECTION ---- */
+    .scatter-section {
+      position: relative;
+      padding: clamp(6rem, 12vw, 14rem) clamp(2rem, 5vw, 6rem);
+      background: var(--warm-yellow);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+    }
+
+    .scatter-text {
+      text-align: center;
+      max-width: 700px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .scatter-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--charcoal);
+    }
+
+    .scatter-text h2 em {
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .scatter-text p {
+      font-size: clamp(1rem, 1.3vw, 1.2rem);
+      line-height: 1.7;
+      color: rgba(26,26,26,0.7);
+      margin-top: 1.5rem;
+    }
+
+    .scatter-food {
+      position: absolute;
+      filter: drop-shadow(0 12px 30px rgba(0,0,0,0.15));
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      z-index: 5;
+    }
+
+    .scatter-food:hover {
+      z-index: 15;
+      transform: scale(1.2) rotate(0deg) !important;
+    }
+
+    .scatter-food img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .sf-1 { top: 8%; left: 5%; width: clamp(100px, 14vw, 200px); transform: rotate(-18deg); }
+    .sf-2 { top: 5%; right: 8%; width: clamp(90px, 12vw, 180px); transform: rotate(14deg); }
+    .sf-3 { bottom: 10%; left: 10%; width: clamp(80px, 11vw, 170px); transform: rotate(22deg); }
+    .sf-4 { bottom: 8%; right: 5%; width: clamp(110px, 13vw, 190px); transform: rotate(-10deg); }
+    .sf-5 { top: 45%; left: 2%; width: clamp(70px, 9vw, 140px); transform: rotate(5deg); }
+    .sf-6 { top: 40%; right: 2%; width: clamp(80px, 10vw, 150px); transform: rotate(-20deg); }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 5vw, 6rem) clamp(2rem, 4vw, 3rem);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-brand p {
+      color: rgba(255,248,240,0.5);
+      margin-top: 1rem;
+      max-width: 350px;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .footer-col h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1.2rem;
+      color: rgba(255,248,240,0.4);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer-col a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: opacity 0.3s;
+    }
+
+    .footer-col a:hover { opacity: 0.6; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,248,240,0.1);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: rgba(255,248,240,0.3);
+    }
+
+    /* ---- SCROLL ANIMATIONS ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+                  transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ---- PARALLAX FLOAT ---- */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(var(--float-rot, 0deg)); }
+      50% { transform: translateY(-15px) rotate(var(--float-rot, 0deg)); }
+    }
+
+    .float-anim {
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    .float-anim:nth-child(2) { animation-delay: -1s; }
+    .float-anim:nth-child(3) { animation-delay: -2s; }
+    .float-anim:nth-child(4) { animation-delay: -0.5s; }
+    .float-anim:nth-child(5) { animation-delay: -1.5s; }
+    .float-anim:nth-child(6) { animation-delay: -2.5s; }
+    .float-anim:nth-child(7) { animation-delay: -3s; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 1024px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bento-cell.span-2 { grid-column: span 2; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav .nav-links { gap: 1.5rem; }
+      nav .nav-links a { font-size: 0.75rem; }
+
+      .intro {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .intro-text p { margin: 0 auto; }
+      .intro-visual { height: 350px; }
+
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: clamp(160px, 40vw, 250px);
+      }
+      .bento-cell.span-2 { grid-column: span 1; }
+      .bento-cell.row-2 { grid-row: span 1; }
+
+      .hf-5, .hf-6, .hf-7 { display: none; }
+      .sf-5, .sf-6 { display: none; }
+
+      .footer-top { flex-direction: column; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      nav .nav-links { display: none; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .hscroll-card { flex: 0 0 85vw; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">Andy's Kitchen</a>
+    <ul class="nav-links">
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#favorites">Favorites</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-food hf-1 float-anim" style="--float-rot:-15deg">
+      <img src="assets/Subject 21.png" alt="Beef donburi" loading="lazy">
+    </div>
+    <div class="hero-food hf-2 float-anim" style="--float-rot:12deg">
+      <img src="assets/Subject 2.png" alt="Fruit platter" loading="lazy">
+    </div>
+    <div class="hero-food hf-3 float-anim" style="--float-rot:8deg">
+      <img src="assets/Subject 26.png" alt="Macarons" loading="lazy">
+    </div>
+    <div class="hero-food hf-4 float-anim" style="--float-rot:-10deg">
+      <img src="assets/Subject 9.png" alt="Risotto" loading="lazy">
+    </div>
+    <div class="hero-food hf-5 float-anim" style="--float-rot:20deg">
+      <img src="assets/Subject 18.png" alt="Cupcake" loading="lazy">
+    </div>
+    <div class="hero-food hf-6 float-anim" style="--float-rot:-8deg">
+      <img src="assets/Subject 13.png" alt="Latte" loading="lazy">
+    </div>
+    <div class="hero-food hf-7 float-anim" style="--float-rot:15deg">
+      <img src="assets/Subject 16.png" alt="Donut" loading="lazy">
+    </div>
+
+    <div class="hero-title">
+      <h1>Andy's<em>Kitchen</em></h1>
+      <p>Home cooked with love &mdash; eaten with joy</p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-inner">
+      <span class="marquee-item">Baking <span class="dot"></span></span>
+      <span class="marquee-item"><img src="assets/Subject 23.png" alt=""> Macarons <span class="dot"></span></span>
+      <span class="marquee-item">Bowl Food <span class="dot"></span></span>
+      <span class="marquee-item"><img src="assets/Subject 3.png" alt=""> Mochi <span class="dot"></span></span>
+      <span class="marquee-item">Cocktails <span class="dot"></span></span>
+      <span class="marquee-item"><img src="assets/Subject 16.png" alt=""> Donuts <span class="dot"></span></span>
+      <span class="marquee-item">Fried Chicken <span class="dot"></span></span>
+      <span class="marquee-item"><img src="assets/Subject 17.png" alt=""> Fresh Figs <span class="dot"></span></span>
+      <span class="marquee-item">Soups <span class="dot"></span></span>
+      <span class="marquee-item"><img src="assets/Subject 18.png" alt=""> Cupcakes <span class="dot"></span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Baking <span class="dot"></span></span>
+      <span class="marquee-item"><img src="assets/Subject 23.png" alt=""> Macarons <span class="dot"></span></span>
+      <span class="marquee-item">Bowl Food <span class="dot"></span></span>
+      <span class="marquee-item"><img src="assets/Subject 3.png" alt=""> Mochi <span class="dot"></span></span>
+      <span class="marquee-item">Cocktails <span class="dot"></span></span>
+      <span class="marquee-item"><img src="assets/Subject 16.png" alt=""> Donuts <span class="dot"></span></span>
+      <span class="marquee-item">Fried Chicken <span class="dot"></span></span>
+      <span class="marquee-item"><img src="assets/Subject 17.png" alt=""> Fresh Figs <span class="dot"></span></span>
+      <span class="marquee-item">Soups <span class="dot"></span></span>
+      <span class="marquee-item"><img src="assets/Subject 18.png" alt=""> Cupcakes <span class="dot"></span></span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="intro-text reveal">
+      <h2>Cooking is my <em>love language.</em></h2>
+      <p>
+        From crispy fried chicken to delicate macarons, every dish tells a story.
+        This is where I share the recipes, experiments, and happy accidents
+        that come out of my kitchen.
+      </p>
+    </div>
+    <div class="intro-visual">
+      <div class="intro-float if-1 float-anim" style="--float-rot:-5deg">
+        <img src="assets/Subject 1.png" alt="Breakfast bowl" loading="lazy">
+      </div>
+      <div class="intro-float if-2 float-anim" style="--float-rot:7deg">
+        <img src="assets/Subject 22.png" alt="Fried chicken" loading="lazy">
+      </div>
+      <div class="intro-float if-3 float-anim" style="--float-rot:-12deg">
+        <img src="assets/Subject 6.png" alt="Cocktails" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO GALLERY -->
+  <section class="bento-section" id="gallery">
+    <div class="section-header reveal">
+      <h2>The Gallery</h2>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-cell bc-coral span-2 reveal reveal-delay-1">
+        <img src="assets/Subject 7.png" alt="Roast duck" loading="lazy">
+        <span class="cell-label">Roast Duck</span>
+      </div>
+      <div class="bento-cell bc-yellow reveal reveal-delay-2">
+        <img src="assets/Subject 4.png" alt="Pulled pork bun" loading="lazy">
+        <span class="cell-label">Pulled Pork Bun</span>
+      </div>
+      <div class="bento-cell bc-sage reveal reveal-delay-3">
+        <img src="assets/Subject 12.png" alt="Lettuce wrap" loading="lazy">
+        <span class="cell-label">Lettuce Wrap</span>
+      </div>
+
+      <div class="bento-cell bc-plum row-2 reveal reveal-delay-1">
+        <img src="assets/Subject 8.png" alt="Pumpkin soup" loading="lazy">
+        <span class="cell-label">Pumpkin Soup</span>
+      </div>
+      <div class="bento-cell bc-pink reveal reveal-delay-2">
+        <img src="assets/Subject 25.png" alt="Macaron" loading="lazy">
+        <span class="cell-label">Macaron</span>
+      </div>
+      <div class="bento-cell bc-cream reveal reveal-delay-3">
+        <img src="assets/Subject 5.png" alt="Sesame bun" loading="lazy">
+        <span class="cell-label">Sesame Bun</span>
+      </div>
+      <div class="bento-cell bc-dark reveal reveal-delay-4">
+        <img src="assets/Subject 17.png" alt="Fresh fig" loading="lazy">
+        <span class="cell-label">Fresh Fig</span>
+      </div>
+
+      <div class="bento-cell bc-green reveal reveal-delay-1">
+        <img src="assets/Subject 11.png" alt="Katsu curry" loading="lazy">
+        <span class="cell-label">Katsu Curry</span>
+      </div>
+      <div class="bento-cell bc-yellow span-2 reveal reveal-delay-2">
+        <img src="assets/Subject 14.png" alt="Full English" loading="lazy">
+        <span class="cell-label">Full English</span>
+      </div>
+      <div class="bento-cell bc-coral reveal reveal-delay-3">
+        <img src="assets/Subject 20.png" alt="Peanut butter" loading="lazy">
+        <span class="cell-label">Peanut Butter</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL SCROLL - FAVORITES -->
+  <section class="hscroll-section" id="favorites">
+    <div class="section-header reveal">
+      <h2>Top Picks</h2>
+      <p>Drag to explore my all-time favorites</p>
+    </div>
+    <div class="hscroll-track">
+      <div class="hscroll-card bc-coral">
+        <img src="assets/Subject 21.png" alt="Beef donburi" loading="lazy">
+        <div class="card-title" style="color: var(--cream)">Beef Donburi</div>
+        <div class="card-tag" style="color: var(--cream)">Bowl</div>
+      </div>
+      <div class="hscroll-card bc-sage">
+        <img src="assets/Subject 10.png" alt="Pumpkin soup with watercress" loading="lazy">
+        <div class="card-title" style="color: var(--cream)">Pumpkin & Watercress</div>
+        <div class="card-tag" style="color: var(--cream)">Soup</div>
+      </div>
+      <div class="hscroll-card bc-pink">
+        <img src="assets/Subject 26.png" alt="Macarons" loading="lazy">
+        <div class="card-title">Macaron Tower</div>
+        <div class="card-tag">Dessert</div>
+      </div>
+      <div class="hscroll-card bc-yellow">
+        <img src="assets/Subject 19.png" alt="Fried chicken" loading="lazy">
+        <div class="card-title">Crispy Fried Chicken</div>
+        <div class="card-tag">Main</div>
+      </div>
+      <div class="hscroll-card bc-plum">
+        <img src="assets/Subject 6.png" alt="Cocktails" loading="lazy">
+        <div class="card-title" style="color: var(--cream)">Cocktail Hour</div>
+        <div class="card-tag" style="color: var(--cream)">Drinks</div>
+      </div>
+      <div class="hscroll-card bc-cream">
+        <img src="assets/Subject 2.png" alt="Fruit platter" loading="lazy">
+        <div class="card-title">Fruit Platter</div>
+        <div class="card-tag">Fresh</div>
+      </div>
+      <div class="hscroll-card bc-green">
+        <img src="assets/Subject 15.png" alt="Costa frappe" loading="lazy">
+        <div class="card-title" style="color: var(--cream)">Coffee Break</div>
+        <div class="card-tag" style="color: var(--cream)">Drink</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCATTER SECTION - ABOUT -->
+  <section class="scatter-section" id="about">
+    <div class="scatter-food sf-1 float-anim" style="--float-rot:-18deg">
+      <img src="assets/Subject 3.png" alt="Mochi" loading="lazy">
+    </div>
+    <div class="scatter-food sf-2 float-anim" style="--float-rot:14deg">
+      <img src="assets/Subject 16.png" alt="Donut" loading="lazy">
+    </div>
+    <div class="scatter-food sf-3 float-anim" style="--float-rot:22deg">
+      <img src="assets/Subject 23.png" alt="Macaron" loading="lazy">
+    </div>
+    <div class="scatter-food sf-4 float-anim" style="--float-rot:-10deg">
+      <img src="assets/Subject 24.png" alt="Berry macaron" loading="lazy">
+    </div>
+    <div class="scatter-food sf-5 float-anim" style="--float-rot:5deg">
+      <img src="assets/Subject 18.png" alt="Cupcake" loading="lazy">
+    </div>
+    <div class="scatter-food sf-6 float-anim" style="--float-rot:-20deg">
+      <img src="assets/Subject 20.png" alt="Peanut butter" loading="lazy">
+    </div>
+
+    <div class="scatter-text reveal">
+      <h2>Made with <em>messy hands</em> & a full heart</h2>
+      <p>
+        I'm Andy &mdash; a home cook who believes the best meals aren't
+        always the prettiest, but they're the ones made with curiosity
+        and a willingness to try (and sometimes fail). Pull up a chair.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Andy's<br>Kitchen</h3>
+        <p>Home cooking adventures, one dish at a time. Thanks for stopping by.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#favorites">Favorites</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Email</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Andy's Kitchen</span>
+      <span>Cooked with love</span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Drag-to-scroll for horizontal track
+    const track = document.querySelector('.hscroll-track');
+    let isDown = false, startX, scrollLeft;
+
+    track.addEventListener('mousedown', (e) => {
+      isDown = true;
+      startX = e.pageX - track.offsetLeft;
+      scrollLeft = track.scrollLeft;
+    });
+    track.addEventListener('mouseleave', () => isDown = false);
+    track.addEventListener('mouseup', () => isDown = false);
+    track.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      track.scrollLeft = scrollLeft - (x - startX) * 1.5;
+    });
+
+    // Subtle parallax on hero food items
+    const heroFoods = document.querySelectorAll('.hero-food');
+    window.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+      heroFoods.forEach((el, i) => {
+        const speed = (i + 1) * 4;
+        el.style.translate = `${x * speed}px ${y * speed}px`;
+      });
+    });
+  </script>
+
+</body>
 </html>
